@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/suman/Documents/Employee_Attrition_MLOps/mlruns/1/models/m-bdd85a54755f4fe189434a10a6d48d2c/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.18
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-bdd85a54755f4fe189434a10a6d48d2c
+model_size_bytes: 3941
+model_uuid: m-bdd85a54755f4fe189434a10a6d48d2c
+prompts: null
+run_id: 5b7c57edfa584be5ab265d64a6cdc9e7
+utc_time_created: '2026-12-07 05:09:56.037887'

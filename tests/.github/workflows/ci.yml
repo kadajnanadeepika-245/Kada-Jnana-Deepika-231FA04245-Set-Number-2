@@ -1,0 +1,40 @@
+
+name: Employee Attrition CI-CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Libraries
+        run: |
+          pip install pandas numpy matplotlib seaborn
+          pip install scikit-learn mlflow prefect
+          pip install fastapi uvicorn joblib pytest
+
+      - name: Code Validation
+        run: |
+          python -m py_compile train.py app.py
+
+      - name: Run Unit Tests
+        run: pytest -v
+
+      - name: Model Training
+        run: python train.py
+
+      - name: Check Model
+        run: test -f best_model.joblib
